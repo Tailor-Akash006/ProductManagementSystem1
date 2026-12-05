@@ -1,6 +1,126 @@
 const API = '/api/v1/products';
 const $ = (id) => document.getElementById(id);
 let currentProducts = [];
+const autocompleteSuggestions = {
+  productName: ['Coca-Cola', 'Pepsi', 'Laptop', 'Smartphone', 'Headphones', 'Keyboard', 'Mouse', 'Monitor', 'Smartwatch', 'Television', 'Water Bottle', 'Backpack'],
+  category: ['Electronics', 'Beverages', 'Clothing', 'Food & Groceries', 'Home Appliances', 'Furniture', 'Sports & Fitness', 'Books & Stationery', 'Accessories', 'Personal Care', 'Other']
+};
+const autocompleteFields = [];
+
+function addUniqueSuggestions(suggestions, values) {
+  const knownValues = new Set(suggestions.map(value => value.toLocaleLowerCase()));
+  values.forEach(value => {
+    const suggestion = String(value ?? '').trim();
+    const normalized = suggestion.toLocaleLowerCase();
+    if (suggestion && !knownValues.has(normalized)) {
+      suggestions.push(suggestion);
+      knownValues.add(normalized);
+    }
+  });
+}
+
+function createAutocomplete(inputId, listId, suggestions) {
+  const input = $(inputId);
+  const list = $(listId);
+  const wrapper = input.closest('.autocomplete-wrap');
+  const field = {
+    input,
+    list,
+    suggestions,
+    filteredSuggestions: [],
+    activeIndex: -1,
+    suppressFocusRender: false,
+    close() {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      field.activeIndex = -1;
+    },
+    select(suggestion) {
+      input.value = suggestion;
+      field.close();
+      field.suppressFocusRender = true;
+      input.focus();
+      window.setTimeout(() => { field.suppressFocusRender = false; }, 0);
+    },
+    render() {
+      const query = input.value.trim().toLocaleLowerCase();
+      field.filteredSuggestions = suggestions.filter(suggestion => suggestion.toLocaleLowerCase().includes(query));
+      field.activeIndex = -1;
+      list.textContent = '';
+      field.filteredSuggestions.forEach((suggestion, index) => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.tabIndex = -1;
+        option.className = 'autocomplete-option';
+        option.id = `${inputId}-option-${index}`;
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', 'false');
+        option.textContent = suggestion;
+        option.addEventListener('click', () => field.select(suggestion));
+        list.appendChild(option);
+      });
+      list.hidden = field.filteredSuggestions.length === 0;
+      input.setAttribute('aria-expanded', String(!list.hidden));
+      input.removeAttribute('aria-activedescendant');
+    },
+    setActive(index) {
+      field.activeIndex = index;
+      const options = list.querySelectorAll('[role="option"]');
+      options.forEach((option, optionIndex) => {
+        const isActive = optionIndex === index;
+        option.setAttribute('aria-selected', String(isActive));
+        if (isActive) input.setAttribute('aria-activedescendant', option.id);
+      });
+    }
+  };
+
+  input.addEventListener('focus', () => {
+    if (field.suppressFocusRender) {
+      field.suppressFocusRender = false;
+      return;
+    }
+    field.render();
+  });
+  input.addEventListener('input', () => field.render());
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (!list.hidden) {
+        event.preventDefault();
+        field.close();
+      }
+      return;
+    }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (list.hidden) field.render();
+      if (!field.filteredSuggestions.length) return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      const nextIndex = field.activeIndex === -1
+        ? (direction === 1 ? 0 : field.filteredSuggestions.length - 1)
+        : (field.activeIndex + direction + field.filteredSuggestions.length) % field.filteredSuggestions.length;
+      field.setActive(nextIndex);
+      return;
+    }
+    if (event.key === 'Enter' && !list.hidden && field.activeIndex >= 0) {
+      event.preventDefault();
+      field.select(field.filteredSuggestions[field.activeIndex]);
+    }
+  });
+  input.addEventListener('blur', () => {
+    window.setTimeout(() => {
+      if (!wrapper.contains(document.activeElement)) field.close();
+    }, 0);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!wrapper.contains(event.target)) field.close();
+  });
+
+  autocompleteFields.push(field);
+}
+
+createAutocomplete('productName', 'productNameSuggestions', autocompleteSuggestions.productName);
+createAutocomplete('category', 'categorySuggestions', autocompleteSuggestions.category);
 
 function showError(message) { $('errorBox').textContent = message; $('errorBox').classList.remove('d-none'); $('successBox').classList.add('d-none'); }
 function showSuccess(message) { $('successBox').textContent = message; $('successBox').classList.remove('d-none'); $('errorBox').classList.add('d-none'); }
@@ -18,6 +138,11 @@ async function request(url, options = {}) {
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function renderProducts(products) {
   currentProducts = products;
+  addUniqueSuggestions(autocompleteSuggestions.productName, products.map(product => product.productName));
+  addUniqueSuggestions(autocompleteSuggestions.category, products.map(product => product.category));
+  autocompleteFields.forEach(field => {
+    if (!field.list.hidden) field.render();
+  });
   $('totalCount').textContent = products.length;
   $('lowCount').textContent = products.filter(p => p.lowStock).length;
   $('unitCount').textContent = products.reduce((sum, p) => sum + Number(p.quantity), 0);
