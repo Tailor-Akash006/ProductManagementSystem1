@@ -128,9 +128,6 @@ The application uses a file-based H2 database to maintain product records across
 }
 ```
 
-
-## Application Screenshots
-
 ### 1. Main Dashboard – Product Management System
 ![Main Dashboard](ProductManagementSystem/output/interface.png)
 
@@ -164,6 +161,8 @@ The application uses a file-based H2 database to maintain product records across
 
 ### 10. Top Stock Report
 ![Top Stock Report](ProductManagementSystem/output/topstock.png)
+
+---
 
 
 ## Application Screenshots link
