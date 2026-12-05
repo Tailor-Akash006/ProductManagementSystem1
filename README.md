@@ -132,38 +132,38 @@ The application uses a file-based H2 database to maintain product records across
 ## Application Screenshots
 
 ### 1. Main Dashboard – Product Management System
-![Main Dashboard](output/interface.png)
+![Main Dashboard](ProductManagementSystem/output/interface.png)
 
 ### 2. Add Product
-![Add Product](output/add.png)
+![Add Product](ProductManagementSystem/output/add.png)
 
 ### 3. Edit Product
-![Edit Product](output/edit.png)
+![Edit Product](ProductManagementSystem/output/edit.png)
 
 ### 4. Delete Product
-![Delete Product](output/delete.png)
+![Delete Product](ProductManagementSystem/output/delete.png)
 
 ### 5. Product Reports
-![Product Reports](output/productreports.png)
+![Product Reports](ProductManagementSystem/output/productreports.png)
 
 ### 6. H2 Database Console
-![H2 Database Console](output/h2%20console.png)
+![H2 Database Console](ProductManagementSystem/output/h2%20console.png)
 
 ---
 
 ## Localhost API Outputs
 
 ### 7. Category Report
-![Category Report](output/category.png)
+![Category Report](ProductManagementSystem/output/category.png)
 
 ### 8. Products API
-![Products API](output/products.png)
+![Products API](ProductManagementSystem/output/products.png)
 
 ### 9. Reports API
-![Reports API](output/reports.png)
+![Reports API](ProductManagementSystem/output/reports.png)
 
 ### 10. Top Stock Report
-![Top Stock Report](output/topstock.png)
+![Top Stock Report](ProductManagementSystem/output/topstock.png)
 
 ---
 
