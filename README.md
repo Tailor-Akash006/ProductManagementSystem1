@@ -167,8 +167,6 @@ The application uses a file-based H2 database to maintain product records across
 
 ---
 
-
-
 ## Application Screenshots link
 
 ### 1. Main Dashboard – Product Management System
@@ -185,6 +183,10 @@ https://github.com/Tailor-Akash006/ProductManagementSystem/blob/main/ProductMana
 
 ### 5. Product Reports – Price, Category & Top Stock Filtering
 https://github.com/Tailor-Akash006/ProductManagementSystem/blob/main/ProductManagementSystem/output/productreports.png
+
+### 6. H2 Database Console – Backend Database Management
+https://github.com/Tailor-Akash006/ProductManagementSystem/blob/main/ProductManagementSystem/output/h2%20console.png
+
 
 ### 6. H2 Database Console – Backend Database Management
 https://github.com/Tailor-Akash006/ProductManagementSystem/blob/main/ProductManagementSystem/output/h2%20console.png
