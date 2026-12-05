@@ -128,41 +128,45 @@ The application uses a file-based H2 database to maintain product records across
 }
 ```
 
+
+## Application Screenshots
+
 ### 1. Main Dashboard – Product Management System
-![Main Dashboard](ProductManagementSystem/output/interface.png)
+![Main Dashboard](output/interface.png)
 
 ### 2. Add Product
-![Add Product](ProductManagementSystem/output/add.png)
+![Add Product](output/add.png)
 
 ### 3. Edit Product
-![Edit Product](ProductManagementSystem/output/edit.png)
+![Edit Product](output/edit.png)
 
 ### 4. Delete Product
-![Delete Product](ProductManagementSystem/output/delete.png)
+![Delete Product](output/delete.png)
 
 ### 5. Product Reports
-![Product Reports](ProductManagementSystem/output/productreports.png)
+![Product Reports](output/productreports.png)
 
 ### 6. H2 Database Console
-![H2 Database Console](ProductManagementSystem/output/h2%20console.png)
+![H2 Database Console](output/h2%20console.png)
 
 ---
 
 ## Localhost API Outputs
 
 ### 7. Category Report
-![Category Report](ProductManagementSystem/output/category.png)
+![Category Report](output/category.png)
 
 ### 8. Products API
-![Products API](ProductManagementSystem/output/products.png)
+![Products API](output/products.png)
 
 ### 9. Reports API
-![Reports API](ProductManagementSystem/output/reports.png)
+![Reports API](output/reports.png)
 
 ### 10. Top Stock Report
-![Top Stock Report](ProductManagementSystem/output/topstock.png)
+![Top Stock Report](output/topstock.png)
 
 ---
+
 
 
 ## Application Screenshots link
@@ -184,3 +188,6 @@ https://github.com/Tailor-Akash006/ProductManagementSystem/blob/main/ProductMana
 
 ### 6. H2 Database Console – Backend Database Management
 https://github.com/Tailor-Akash006/ProductManagementSystem/blob/main/ProductManagementSystem/output/h2%20console.png
+
+
+
